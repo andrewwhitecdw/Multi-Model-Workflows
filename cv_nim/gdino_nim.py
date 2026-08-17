@@ -126,7 +126,7 @@ class GDINONIM:
             # Polling to check if the response is ready
             while( MAX_RETRIES ):
                 print(f'Polling ...')
-                headers_polling = { "accept": "application/json", "Authorization": header_auth }
+                headers_polling = { "accept": "application/json", "Authorization": self.header_auth }
                 response_polling = requests.get(nvai_polling_url, headers=headers_polling)
                 if response_polling.status_code == 202: # evaluation pending
                     print('Result is not yet ready.')
