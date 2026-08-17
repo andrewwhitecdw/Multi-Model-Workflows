@@ -18,7 +18,7 @@ def infer(entrypoint: str = "grounding_dino",
         model_file = model_file[0]
     if not isinstance(inference_input_path, list):
         inference_input_path = [inference_input_path]
-        overrides.append(f"dataset.infer_data_sources.image_dir={inference_input_path}")
+    overrides.append(f"dataset.infer_data_sources.image_dir={','.join(inference_input_path)}")
     if results_dir:
         overrides.append(f"results_dir={results_dir}")
     command = f"{entrypoint} inference -e /workspace/tao_mm_workflows/config/gdino_spec.yaml"
