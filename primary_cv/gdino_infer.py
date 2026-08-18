@@ -15,6 +15,8 @@ def infer(entrypoint: str = "grounding_dino",
     overrides = []
     model_file = glob(f'{model_path}/*.pth')
     if isinstance(model_file, list):
+        if not model_file:
+            raise FileNotFoundError(f"No .pth files found in {model_path}")
         model_file = model_file[0]
     if not isinstance(inference_input_path, list):
         inference_input_path = [inference_input_path]
